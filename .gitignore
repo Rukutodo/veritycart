@@ -1,0 +1,21 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Node
+node_modules/
+dist/
+
+# Runtime data (database, uploads, trained model, downloaded datasets)
+apps/api/data/
+
+# Local-only
+backup/
+*.log
+*.stackdump
+.env
+.env.local
+.impeccable/
+.claude/

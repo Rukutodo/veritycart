@@ -1,0 +1,204 @@
+@import "tailwindcss";
+
+:root {
+  --canvas: #f2f0ec;
+  --surface: #faf9f6;
+  --surface-tint: #ebe8e2;
+  --surface-subtle: #e7e4dd;
+  --surface-hover: #dfdbd2;
+  --border: #d0ccc3;
+  --border-strong: #9f9a90;
+  --ink: #1b1d21;
+  --ink-secondary: #4c5058;
+  --ink-muted: #6c7078;
+  --safe: #1f4b43;
+  --safe-bright: #2e7d6d;
+  --safe-soft: #e3ebe9;
+  --sky: #34495e;
+  --sky-soft: #e5e9ee;
+  --sun: #8c6b2f;
+  --sun-soft: #efe9dc;
+  --warn: #8f5319;
+  --warn-soft: #f0e6da;
+  --danger: #942929;
+  --danger-bright: #a83232;
+  --danger-soft: #f2e2e2;
+  --grape: #433c59;
+  --grape-soft: #eae8ef;
+  --focus: #1f4b43;
+  --snap: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, .font-display {
+  font-family: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+  letter-spacing: -0.025em;
+}
+
+.font-mono-data {
+  font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+::selection {
+  background: var(--ink);
+  color: var(--surface);
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--canvas);
+}
+::-webkit-scrollbar-thumb {
+  background: #bab5ab;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--safe);
+}
+
+.joy-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.sticker-shadow {
+  box-shadow: 0 2px 0 rgba(27, 29, 33, 0.06);
+}
+
+/* ---------- Crisp Mechanical Forensic Motion ---------- */
+@keyframes vc-enter {
+  0% { opacity: 0; transform: translateY(10px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes vc-stamp-slam {
+  0% { opacity: 0; transform: scale(1.22); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes vc-pop-badge {
+  0% { opacity: 0; transform: translateY(4px) scale(0.94); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes vc-line-draw {
+  0% { transform: scaleX(0); }
+  100% { transform: scaleX(1); }
+}
+
+@keyframes vc-ripple {
+  0% { transform: scale(0.9); opacity: 0.55; }
+  100% { transform: scale(1.55); opacity: 0; }
+}
+
+@keyframes vc-blob-a {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(40px, 24px, 0); }
+}
+@keyframes vc-blob-b {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(-40px, -22px, 0); }
+}
+@keyframes vc-blob-c {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(28px, -32px, 0); }
+}
+
+@keyframes vc-marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes vc-laser-sweep {
+  0% { transform: translateY(-100%); opacity: 0.15; }
+  50% { opacity: 0.8; }
+  100% { transform: translateY(380%); opacity: 0.15; }
+}
+
+@keyframes vc-dot-bounce {
+  0%, 80%, 100% { opacity: 0.35; }
+  40% { opacity: 1; }
+}
+
+@keyframes vc-splash-exit {
+  0% { opacity: 1; }
+  100% { opacity: 0; pointer-events: none; }
+}
+
+@keyframes vc-pulse-danger {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(148, 41, 41, 0.25); }
+  50% { box-shadow: 0 0 0 6px rgba(148, 41, 41, 0); }
+}
+
+.anim-bounce-in { animation: vc-enter 360ms var(--snap) both; }
+.anim-stamp { animation: vc-stamp-slam 240ms var(--snap) both; }
+.anim-pop-badge { animation: vc-pop-badge 280ms var(--snap) both; }
+.anim-ripple { animation: vc-ripple 2.1s var(--snap) infinite; }
+.anim-orb-a { animation: vc-blob-a 18s ease-in-out infinite; }
+.anim-orb-b { animation: vc-blob-b 22s ease-in-out infinite; }
+.anim-orb-c { animation: vc-blob-c 16s ease-in-out infinite; }
+.anim-marquee { display: flex; width: max-content; animation: vc-marquee 30s linear infinite; }
+.anim-marquee:hover { animation-play-state: paused; }
+.anim-laser { animation: vc-laser-sweep 1.6s ease-in-out infinite; }
+.anim-dot-bounce { animation: vc-dot-bounce 1.0s ease-in-out infinite; }
+.anim-splash-exit { animation: vc-splash-exit 280ms var(--snap) forwards; }
+.anim-pulse-danger { animation: vc-pulse-danger 2s ease-out infinite; }
+
+.btn-bouncy {
+  transition: transform 160ms var(--snap), background-color 140ms ease, opacity 140ms ease;
+}
+.btn-bouncy:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+.btn-bouncy:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.btn-bouncy-soft {
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, transform 140ms var(--snap);
+}
+.btn-bouncy-soft:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.card-pop {
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+.card-pop:hover {
+  border-color: var(--border-strong);
+}
+
+.page-enter {
+  animation: vc-enter 280ms var(--snap) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

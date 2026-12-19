@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>MegaDeals - Wireless Headphones</title>
+<style>
+body{font-family:system-ui;max-width:760px;margin:30px auto;color:#222}
+.badge{background:#d00;color:#fff;padding:4px 10px;border-radius:4px;font-weight:700}
+.btn{background:#f90;border:0;padding:16px 40px;font-size:20px;font-weight:700;cursor:pointer}
+.decline{background:none;border:0;font-size:9px;color:#aaa;cursor:pointer}
+.fee{font-size:9px;color:#ccc}
+</style></head><body>
+<h1>NoiseOff Pro Wireless Headphones</h1>
+<p>Price: <b>$59.99</b></p>
+<p><span class="badge" id="stock">Only 2 left in stock!</span></p>
+<p id="viewers">14 people are viewing this right now</p>
+<p>Hurry! Offer ends in <b id="timer">05:00</b></p>
+<p>23 people bought this in the last hour</p>
+<div><label><input type="checkbox" checked> Add 2-year protection plan ($12.99)</label></div>
+<div><label><input type="checkbox" checked> Add priority handling</label></div>
+<p class="fee">Convenience fee $4.99 + processing fee $2.00 applied at checkout</p>
+<button class="btn">Buy Now</button><br>
+<button class="decline">No thanks, I hate saving money</button>
+<script>
+// Fresh load always resets the timer and randomizes stock: the "fake urgency" the detector must prove.
+document.getElementById('stock').textContent='Only '+(1+Math.floor(Math.random()*9))+' left in stock!';
+let s=300;const t=document.getElementById('timer');
+setInterval(()=>{s=s>0?s-1:300;t.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},1000);
+</script></body></html>
