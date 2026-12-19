@@ -11,7 +11,7 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score, precision_recall_fscore_support, roc_auc_score
 from sklearn.model_selection import train_test_split
 
-from ..config import DATA_DIR, MODEL_PATH
+from ..config import DATASETS_DIR, MODEL_PATH
 from .forensics import finding
 
 MANIP = [
@@ -48,7 +48,7 @@ def _vec():
             TfidfVectorizer(analyzer="char_wb", ngram_range=(3, 5), sublinear_tf=True))
 
 
-DATASET = DATA_DIR / "datasets" / "yada" / "dataset.tsv"
+DATASET = DATASETS_DIR / "yada2022" / "dataset.tsv"
 CAT_MAP = {"Scarcity": ("SCARCITY", "low_stock_claim"), "Social Proof": ("SOCIAL_PROOF", "live_viewers"),
            "Urgency": ("FALSE_URGENCY", "urgency_copy"), "Misdirection": ("INTERFACE_INTERFERENCE", "ml_text"),
            "Obstruction": ("INTERFACE_INTERFERENCE", "ml_text"), "Sneaking": ("BASKET_SNEAKING", "ml_text"),

@@ -30,7 +30,7 @@ Paste a product link or upload a screenshot, and VerityCart tells you whether a 
 Three layers feed one scorer. Each finding carries its evidence and the layer that found it.
 
 1. **Rules and DOM forensics.** Patterns for low-stock claims, urgency copy, live-viewer counts, confirmshaming wording, pre-checked add-ons, hidden fees shown in tiny text, lopsided accept/decline buttons, and the **reload check** (does a countdown restart, does the stock number change between two fresh loads).
-2. **Text classifier.** TF-IDF (word and character n-grams) plus Logistic Regression, trained on the public dataset below. It only counts when the text also contains a concrete pressure cue, and on its own it can never push a page to "High".
+2. **Text classifier.** TF-IDF (word and character n-grams) plus Logistic Regression, trained on the public dataset described under Data sources. It only counts when the text also contains a concrete pressure cue, and on its own it can never push a page to "High".
 3. **Screenshots.** RapidOCR reads the text with positions. OpenCV checks for red urgency badges and draws boxes on the image.
 
 Explanations come from fixed templates filled with the evidence, so there is no generated text.
@@ -79,11 +79,15 @@ python -m venv .venv
 .\.venv\Scripts\Activate.ps1          # macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt
 python -m playwright install chromium  # downloads the headless browser (~140 MB)
-python scripts/fetch_datasets.py       # downloads the training dataset (recommended)
 cd ../..
 ```
 
-The dataset step is optional. Without it the classifier falls back to a tiny built-in seed set and is noticeably less accurate.
+The training dataset ships inside the repo (`apps/api/datasets/yada2022/`), so there is nothing else to download. The classifier trains itself when the API starts.
+
+**Windows notes**
+
+- If PowerShell refuses to run `Activate.ps1` ("running scripts is disabled"), run this once and try again: `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`.
+- If `python` isn't found, use `py` instead (for example `py -m venv .venv`).
 
 ### 3. Frontend
 
@@ -169,7 +173,7 @@ python -m tests.golden           # golden-set precision/recall and any false pos
 | Port 7000/7001/7002 already in use | Stop the other program, or change the port in `apps/api/app/config.py` and `apps/web/vite.config.ts`. |
 | Browser shows a blank page | Check the web app terminal for errors, and confirm the API is running (`http://127.0.0.1:7000/health` should return `"status":"ok"`). |
 | `playwright` says the browser is missing | Run `python -m playwright install chromium` inside the activated venv. |
-| Accuracy seems low | Run `python scripts/fetch_datasets.py`, then restart the API so it retrains. |
+| Accuracy seems low | Check that `apps/api/datasets/yada2022/dataset.tsv` exists. Without it the model trains on a tiny built-in seed set. Restart the API to retrain. |
 | Reset everything | Stop the API and delete the `apps/api/data` folder. It is recreated on the next start. |
 
 ---
@@ -183,7 +187,7 @@ apps/
     app/engine/          forensics.py (rules + reload diff), ml.py (classifier),
                          visual.py (OCR + OpenCV), scraper.py (Playwright),
                          scorer.py, explain.py, golden.py (eval set)
-    scripts/             dataset download
+    datasets/yada2022/   training data (Apache-2.0, with LICENSE and NOTICE)
     tests/               unit tests and golden eval
     data/                created at runtime: SQLite DB, uploads, trained model (git-ignored)
   web/             React + TypeScript + Tailwind app (Vite)
@@ -219,7 +223,7 @@ Interactive docs are served at **http://127.0.0.1:7000/docs** while the API runs
 
 ## Data sources and credits
 
-- **Yada et al. (2022)**, *Dark patterns in e-commerce: a dataset and its baseline evaluations*: [yamanalab/ec-darkpattern](https://github.com/yamanalab/ec-darkpattern). This is the training dataset that `fetch_datasets.py` downloads. It is not stored in this repository. Check its license before redistributing it.
+- **Yada et al. (2022)**, *Dark patterns in e-commerce: a dataset and its baseline evaluations*: [yamanalab/ec-darkpattern](https://github.com/yamanalab/ec-darkpattern). This is the training dataset (2,356 labeled snippets). It is included unmodified in `apps/api/datasets/yada2022/` under its **Apache-2.0** license; see the `LICENSE` and `NOTICE.md` there.
 - **Mathur et al. (2019)**, *Dark Patterns at Scale*: [aruneshmathur/dark-patterns](https://github.com/aruneshmathur/dark-patterns). It is the source of the dark-pattern texts in the Yada dataset.
 - The category names loosely follow India's CCPA dark-pattern guidelines (2023).
 - Front-end design is adapted from a separate prototype in this hackathon workspace.

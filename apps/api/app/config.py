@@ -7,7 +7,8 @@ WEB_PORT = 7001
 MOCK_STORE_PORT = 7002
 
 BASE_DIR = Path(__file__).resolve().parent.parent
-DATA_DIR = BASE_DIR / "data"
+DATA_DIR = BASE_DIR / "data"            # runtime files (git-ignored)
+DATASETS_DIR = BASE_DIR / "datasets"    # training data shipped with the repo
 UPLOADS_DIR = DATA_DIR / "uploads"
 ANNOTATED_DIR = DATA_DIR / "annotated"
 DB_PATH = DATA_DIR / "app.db"
