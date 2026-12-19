@@ -62,84 +62,79 @@ All services use the 7000–7999 range.
 
 ---
 
-## Setup (one time)
+## Quick start (one command)
 
-### 1. Get the code
+You only need **Python 3.11+**, **Node.js 20+** and **git** installed. Everything else is checked and installed for you.
 
 ```bash
-git clone <your-repo-url> veritycart
+git clone https://github.com/Rukutodo/veritycart.git
 cd veritycart
+python run.py
 ```
 
-### 2. Backend
+On Windows, use `py run.py` if `python` isn't found.
+
+`run.py` does this, in order, and only does the work that is actually missing:
+
+1. Checks the Python and Node.js versions (and tells you what to install if they're missing or too old).
+2. Creates the Python virtual environment in `apps/api/.venv` if it doesn't exist.
+3. Installs the Python packages if any are missing or `requirements.txt` changed.
+4. Installs the headless Chromium browser used for link scans if it can't start.
+5. Runs `npm install` for the web app if needed.
+6. Confirms the bundled training dataset is present.
+7. Checks that ports 7000, 7001 and 7002 are free.
+8. Starts the API, the web app and the demo store, waits until each is healthy, and opens http://127.0.0.1:7001.
+
+The **first run takes several minutes** (large downloads: Python packages, about 140 MB of Chromium, web packages). Later runs start in under a minute. Press **Ctrl+C** to stop everything. Logs are written to the `logs/` folder.
+
+Options:
+
+| Command | What it does |
+| --- | --- |
+| `python run.py` | Check, install what's missing, start, open the browser |
+| `python run.py --check` | Only check and install; don't start anything |
+| `python run.py --no-open` | Start without opening the browser |
+
+Then go to **Using it** below.
+
+## Manual setup (optional)
+
+Use this if you'd rather run each step yourself, or `run.py` fails and you want to see what's happening.
 
 ```powershell
+# Backend
 cd apps/api
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1          # macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt
-python -m playwright install chromium  # downloads the headless browser (~140 MB)
+python -m playwright install chromium
 cd ../..
-```
 
-The training dataset ships inside the repo (`apps/api/datasets/yada2022/`), so there is nothing else to download. The classifier trains itself when the API starts.
-
-**Windows notes**
-
-- If PowerShell refuses to run `Activate.ps1` ("running scripts is disabled"), run this once and try again: `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`.
-- If `python` isn't found, use `py` instead (for example `py -m venv .venv`).
-
-### 3. Frontend
-
-```powershell
+# Frontend
 cd apps/web
 npm install
 cd ../..
 ```
 
----
-
-## Run
-
-### Option A: one command (Windows)
-
-From the repo root:
+Then start the three services in three terminals:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File scripts/dev.ps1
-```
-
-This opens three windows (API, web app, demo store).
-
-### Option B: three terminals (any OS)
-
-**Terminal 1: API**
-
-```powershell
-cd apps/api
-.\.venv\Scripts\Activate.ps1          # macOS/Linux: source .venv/bin/activate
+# Terminal 1: API (from apps/api, venv activated). The first start trains the classifier.
 python -m app.main
-```
 
-The first start trains the classifier (a few seconds) and then prints `Uvicorn running on http://127.0.0.1:7000`.
-
-**Terminal 2: web app**
-
-```powershell
-cd apps/web
+# Terminal 2: web app (from apps/web)
 npm run dev
-```
 
-**Terminal 3: demo store**
-
-```powershell
-cd apps/mock-store
+# Terminal 3: demo store (from apps/mock-store)
 python -m http.server 7002 --bind 127.0.0.1
 ```
 
-### Open the app
+The training dataset ships inside the repo (`apps/api/datasets/yada2022/`), so there is nothing else to download.
 
-Go to **http://127.0.0.1:7001**.
+**Windows notes**
+
+- If PowerShell refuses to run `Activate.ps1` ("running scripts is disabled"), run this once and try again: `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`.
+- If `python` isn't found, use `py` instead (for example `py -m venv .venv`).
 
 ---
 
@@ -170,7 +165,9 @@ python -m tests.golden           # golden-set precision/recall and any false pos
 | --- | --- |
 | `This site refused the automated browser (bot protection)` | Some shops (for example Myntra) block headless browsers. Take a screenshot yourself and use **Upload Screenshot**. |
 | `The page took too long to load` | Scans stop after 70 seconds. Try a direct product link, or upload a screenshot. |
-| Port 7000/7001/7002 already in use | Stop the other program, or change the port in `apps/api/app/config.py` and `apps/web/vite.config.ts`. |
+| `run.py` says a port is already in use | Another copy of the app (or another program) holds ports 7000-7002. Stop it and run again. |
+| `run.py` says Python or Node is missing or too old | Install Python 3.11+ from python.org and Node.js 20+ from nodejs.org, then run it again. |
+| A service didn't start | Open the matching file in `logs/` (`api.log`, `web.log`, `store.log`). |
 | Browser shows a blank page | Check the web app terminal for errors, and confirm the API is running (`http://127.0.0.1:7000/health` should return `"status":"ok"`). |
 | `playwright` says the browser is missing | Run `python -m playwright install chromium` inside the activated venv. |
 | Accuracy seems low | Check that `apps/api/datasets/yada2022/dataset.tsv` exists. Without it the model trains on a tiny built-in seed set. Restart the API to retrain. |
@@ -194,8 +191,7 @@ apps/
   mock-store/      demo shop pages (dark and honest) for reliable demos
 packages/
   shared-types/    TypeScript types for the API responses
-scripts/
-  dev.ps1          starts all three services on Windows
+run.py             one-command launcher: checks, installs what's missing, starts everything
 ```
 
 ## API at a glance
